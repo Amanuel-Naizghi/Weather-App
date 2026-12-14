@@ -1,30 +1,29 @@
-import { importDataToDom } from './DOM.js';
+import { importDataToDom, clearPreviousContents } from './DOM.js';
 
 async function fetchData(city) {
+  const status = document.querySelector('#status');
+  const submit = document.querySelector('#my-form button');
+  status.textContent = 'Loading forecast?';
+  submit.disabled = true;
   try {
-    const loadingDialog = document.querySelector('#loading-dialog');
-    loadingDialog.showModal();
     const response = await fetch(
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(city)}?unitGroup=metric&key=VFS2WWLFWATZWDP439374ZTZY&contentType=json`,
       { mode: 'cors' },
     );
+    if (!response.ok) throw new Error('Weather could not be found. Check the city and try again.');
     const data = await response.json();
+    clearPreviousContents();
     importDataToDom(data);
-    loadingDialog.close();
+    status.textContent = '';
   } catch (err) {
-    const errorDialog = document.querySelector('#error-dialog');
-    const errorText = document.querySelector('#error-dialog>p');
-    errorText.textContent = `${err}`;
-    errorDialog.showModal();
-    setTimeout(() => {
-      errorDialog.close();
-    }, 5000);
-    fetchData('Asmara');
+    status.textContent = err.message === 'Failed to fetch' ? 'Unable to load weather. Check your connection and try again.' : err.message;
+  } finally {
+    submit.disabled = false;
   }
 }
 
 function getCurrentDayInfo(dateInfo) {
-  const dayData = new Date(dateInfo);
+  const dayData = new Date(`${dateInfo}T00:00:00`);
   const day = dayData.getDate();
   const month = dayData.getMonth() + 1;
   const year = dayData.getFullYear();
@@ -42,7 +41,7 @@ function getCurrentDayInfo(dateInfo) {
   };
 
   const getDayName = () => {
-    const date = new Date(dateInfo);
+    const date = new Date(`${dateInfo}T00:00:00`);
     return date.toLocaleString('en-US', { weekday: 'long' });
   };
 
@@ -64,6 +63,7 @@ function timeFormatter(time) {
     timeIndicator = 'Am';
   }
 
+  if (myHour === '00') myHour = 12;
   const myNewTime = `${myHour}:${myMinute}`;
   return { myNewTime, timeIndicator };
 }

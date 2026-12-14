@@ -65,7 +65,7 @@ function importDataToDom(data) {
     data.days[0].datetime,
   ).getActualDayMonthYear();
   // myTopRightIcon variable contains the appropriate icon which matches with the current air condition
-  const myTopRightIcon = loadIcon(data.currentConditions.conditions);
+  const myTopRightIcon = loadIcon(data.currentConditions.icon || data.currentConditions.conditions);
 
   topLeftTemp.textContent = `${data.currentConditions.temp} °C`;
   topLeftAddress.textContent = data.resolvedAddress;
@@ -222,6 +222,8 @@ function loadIcon(conditionIcon) {
     myIcon = loadContentImages().snowIcon;
   }
 
+  myIcon = myIcon || loadContentImages().overcastIcon;
+  myIcon.alt = '';
   return myIcon;
 }
 //Clears all the previous data from the DOM
@@ -266,8 +268,8 @@ function clearPreviousContents() {
 
     temperature.innerHTML = '';
     imgContainer.innerHTML = '';
-    time.innerHtml = '';
-    timeIndicator.innerHtml = '';
+    time.textContent = '';
+    timeIndicator.textContent = '';
 
     todayInfoIndex += 1;
   });
@@ -296,7 +298,7 @@ function clearPreviousContents() {
     );
 
     date.innerHTML = '';
-    rainPercent.innerHtml = '';
+    rainPercent.textContent = '';
     waterDropIconCont.innerHTML = '';
     conditionIconContainer.innerHTML = '';
     tempMin.innerHTML = '';
@@ -307,6 +309,7 @@ function clearPreviousContents() {
 }
 //Checks the current temperature scale after the scale button clicked
 function checkCurrentScale() {
+  if (!document.querySelector('.top-left>.temp-container>.temp').textContent) return;
   const status = document
     .querySelector('.top-left>.temp-container>.temp')
     .textContent.slice(-1);

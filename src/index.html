@@ -9,23 +9,25 @@
     <div class="content">
         <div class="header">
             <div class="img-container"></div>
-            <h2>Weather App</h2>
+            <div><p class="eyebrow">YOUR DAILY FORECAST</p><h1>Weather App</h1></div>
         </div>
         <div class="body">
+            <div class="intro"><p class="eyebrow">WEATHER, AT A GLANCE</p><h2>Plan for the day ahead.</h2><p>Search for a city to see current conditions and the forecast.</p></div>
             <div class="user-selection">
                 <div class="set-location">
                     <form id="my-form" action="" onsubmit="return false">
                         <label for="city">City:</label>
-                        <input type="text" id="city" name="city" placeholder="Choose Location" required>
-                        <button>search</button>
+                        <input type="text" id="city" name="city" placeholder="Search for a city" required>
+                        <button type="submit">Search</button>
                     </form>
                 </div>
                 <div class="set-temp">
-                    <label for="temp-scale">Temperature scale:</label>
-                    <button id="temp-scale">°C/°F</button>
+                    <span>Temperature</span>
+                    <button id="temp-scale" type="button" aria-label="Switch temperature unit">?C / ?F</button>
                 </div>
             </div>
-            <div class="today-info">
+            <p id="status" role="status" aria-live="polite"></p>
+            <section class="today-info" aria-label="Current weather and hourly forecast">
                 <div class="top-left">
                     <div class="temp-container">
                         <p class="temp"></p>
@@ -75,7 +77,8 @@
                     </div>
                 </div>
             </div>
-            <div class="weekly-info">
+            <h2 class="section-title">Next 6 days</h2>
+            <div class="weekly-info" aria-label="Six day forecast">
                 <div class="first" data-index="1">
                     <p class="date"></p>
                     <div class="rain-percent-container">
@@ -149,14 +152,9 @@
                     </div>
                 </div>
             </div>
-            <dialog id="error-dialog">
-                <p></p>
-            </dialog>
-            <dialog id="loading-dialog">
-                Loading.........
-            </dialog>
+
         </div>
     </div>
-    <footer> Prepared by: Amanuel Naizghi@2024 copyright reserved <span>Powered by: Visual Crossing</span></footer>
+    <footer>Created by Amanuel Naizghi <span>Inspired by <a href="https://www.theodinproject.com/">The Odin Project</a></span> <span>Weather data by <a href="https://www.visualcrossing.com/">Visual Crossing</a></span></footer>
 </body>
 </html>
